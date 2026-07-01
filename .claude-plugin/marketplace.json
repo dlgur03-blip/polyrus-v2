@@ -1,0 +1,16 @@
+{
+  "name": "polyrus",
+  "owner": { "name": "Polyrus" },
+  "metadata": {
+    "description": "Polyrus — 완료를 검증으로 집행하는 No-Pass 하니스 플러그인",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "polyrus",
+      "source": "./",
+      "description": "Claude Code에 두 훅을 걸어 아부(영합)를 차단한다. Stop=완료검증(검증 통과 전엔 완료 선언 차단·환각 API·변명·promise 가드), UserPromptSubmit=이해검증(모호한 요청은 진행 전 가정 표면화). fail-open. 'pip install polyrus-agent' 선행 필요.",
+      "category": "workflow"
+    }
+  ]
+}
