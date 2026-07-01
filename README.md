@@ -34,7 +34,7 @@ Polyrus는 이 둘을 *프롬프트 부탁*이 아니라 **훅으로 집행**한
 ## 빠른 시작 — 두 줄
 
 ```bash
-pip install git+https://github.com/dlgur03-blip/polyrus.git
+pip install git+https://github.com/dlgur03-blip/polyrus-v2.git
 polyrus connect          # Claude Code에 두 훅(완료검증 + 이해검증) 등록
 ```
 
@@ -46,7 +46,7 @@ polyrus connect          # Claude Code에 두 훅(완료검증 + 이해검증) �
 - 이해검증만 빼려면 `polyrus connect --no-understand`.
 
 ### 🤖 Claude Code에게 시키면 자동 설치
-> "이 깃헙 레포 설치하고 연결해줘: `https://github.com/dlgur03-blip/polyrus`"
+> "이 깃헙 레포 설치하고 연결해줘: `https://github.com/dlgur03-blip/polyrus-v2`"
 
 → `pip install git+…` → `polyrus connect` 까지 알아서 함(이 README가 곧 설치 스펙).
 

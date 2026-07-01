@@ -3,6 +3,6 @@
   "version": "0.1.0",
   "description": "검증된 No-Pass 하니스. 두 훅으로 아부(영합)를 집행 차단: (1) Stop=완료검증 — '완료=모델 주장'이 아니라 '완료=검증 통과'(무설정 자동검증+환각 API 차단+변명/promise 가드), (2) UserPromptSubmit=이해검증 — 모호한 요청은 진행 전 가정을 표면화('이렇게 이해했다—아니면 고쳐줘'). 판정은 관측 상태로만 하여 언어 무관·fail-open. 사전 'pip install polyrus-agent' 필요.",
   "author": { "name": "Polyrus" },
-  "homepage": "https://github.com/dlgur03-blip/polyrus",
+  "homepage": "https://github.com/dlgur03-blip/polyrus-v2",
   "keywords": ["harness", "verification", "no-pass", "completion", "reliability", "claude-code", "hook"]
 }

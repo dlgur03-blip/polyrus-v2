@@ -20,8 +20,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/polyrus/polyrus"
-Repository = "https://github.com/polyrus/polyrus"
+Homepage = "https://github.com/dlgur03-blip/polyrus-v2"
+Repository = "https://github.com/dlgur03-blip/polyrus-v2"
 
 [project.optional-dependencies]
 dev = [
