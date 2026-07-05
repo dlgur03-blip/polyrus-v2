@@ -18,6 +18,7 @@ Stop-hook이 *출력*(완료 선언)을 검증한다면, 이 훅은 그 *상류*
 env 노브:
   POLYRUS_UNDERSTAND=0        → 이 훅 비활성(조용히 통과).
   POLYRUS_UNDERSTAND_K=<n>    → 해석 팔 수(기본 2). 크면 정확·느림.
+  POLYRUS_QUADRANT=0          → 4분면 게이트 비활성(기존 LLM 이해검증으로 폴백).
 """
 from __future__ import annotations
 
@@ -28,6 +29,13 @@ import sys
 from dataclasses import dataclass
 from typing import Any, Callable
 
+from polyrus.adapters.claude_code.quadrant import (
+    TRIAGE_LOOKUP,
+    TRIAGE_TASK,
+    quadrant_context,
+    redirect_context,
+    triage,
+)
 from polyrus.models import ModelClient
 from polyrus.understanding import assess_understanding, interpret_task
 
@@ -89,7 +97,18 @@ class UnderstandDecider:
 
     def decide(self, payload: dict[str, Any]) -> UnderstandResult:
         prompt = self.get_prompt(payload)
-        # ① 짧은 말·인사·비작업 → 침묵(끼어들지 않음).
+
+        # ⓪ 4분면 게이트(기본 ON) — LLM 호출 없이 결정적으로 판정.
+        #    생성형/대화형 범위를 먼저 자르고(트리아지), 작업이면 4칸 채우기 전 행동 금지.
+        if os.environ.get("POLYRUS_QUADRANT", "1") != "0":
+            t = triage(prompt)
+            if t == TRIAGE_LOOKUP:
+                return UnderstandResult(True, redirect_context())
+            if t == TRIAGE_TASK and len(prompt) >= self.min_len:
+                return UnderstandResult(True, quadrant_context())
+            return UnderstandResult(False, "비작업/짧은 요청 — 4분면 게이트 침묵")
+
+        # ① (게이트 OFF 폴백) 짧은 말·인사·비작업 → 침묵(끼어들지 않음).
         if len(prompt) < self.min_len or not has_task_intent(prompt):
             return UnderstandResult(False, "일반/짧은 요청 — 이해검증 생략")
 

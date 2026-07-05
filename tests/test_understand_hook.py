@@ -38,6 +38,8 @@ _LOW = '{"interpretation":"인증 기능을 구현한다","assumptions":[],"conf
 def _clean_env(monkeypatch):
     monkeypatch.delenv(_RECURSION_ENV, raising=False)
     monkeypatch.delenv("POLYRUS_UNDERSTAND", raising=False)
+    # 이 파일은 LLM 이해검증(폴백 경로)을 검증한다 — 4분면 게이트는 test_quadrant_gate.py 담당.
+    monkeypatch.setenv("POLYRUS_QUADRANT", "0")
     yield
 
 

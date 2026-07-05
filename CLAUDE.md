@@ -51,6 +51,7 @@ while not all_items_verified():
 - `adapters/claude_code/` — Claude Code 경계:
   - `stop_hook.py` — task.json 기반 완료검증 · `auto.py` — 무설정 자동검증(변명/promise 가드 포함)
   - `understand_hook.py` — 이해검증(UserPromptSubmit) · `task_file.py` — task.json 로더
+  - `quadrant.py` — **4분면 게이트**(기본 ON, `POLYRUS_QUADRANT=0`으로 폴백): 트리아지(조회성→앱 리다이렉트, 생성형≠대화형) + 작업이면 unknown 4분면(kk/ku/uk/uu)을 채우기 전 행동 금지. LLM 호출 0(결정적).
 - `understanding.py` — 이해검증 코어(해석 팔 → 갈림/확신 → 회복 가능한 가정).
 - `verifiers/` — 검증 뱅크(**진짜 해자**):
   - `base.py`(계약 먼저) · `registry.py`(주장→검증기 라우팅, `default_code_bank`)
