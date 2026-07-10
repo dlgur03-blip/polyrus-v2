@@ -52,6 +52,26 @@ polyrus connect          # Claude Code에 두 훅(완료검증 + 이해검증) �
 
 ---
 
+
+## Codex CLI 지원
+
+Codex에는 Claude Code의 Stop 훅 같은 강제 장치가 없어, **규약(AGENTS.md) 방식**으로 겁니다:
+
+```bash
+polyrus wrap codex     # ~/.codex/AGENTS.md 에 Polyrus 규약 병합 (--project 는 ./AGENTS.md)
+polyrus unwrap codex   # 제거
+```
+
+규약: ①완료 선언 전 실제 실행 증거 첨부(실패 시 "완료" 금지) ②모호한 요청은 해석 가정 표면화 ③아부 금지.
+`polyrus connect` 실행 시 Codex CLI가 감지되면 자동으로 함께 등록됩니다.
+강제 집행이 필요하면 Claude Code + `polyrus connect` 조합을 권장합니다.
+
+## 허용 권한 자동 등록
+
+`polyrus connect`는 훅과 함께 **안전한 허용 권한 셋 19개**(읽기·클론·설치·빌드·테스트)를
+`settings.json`의 `permissions.allow`에 병합합니다 — 초보자가 권한 확인 프롬프트에 갇히지 않도록.
+파괴적 명령(rm, 강제 push, 시스템 변경)은 절대 포함하지 않습니다. 제외: `--no-permissions`.
+
 ## 30초 데모 — 환각 API를 실행 없이 잡는다
 
 ```bash
